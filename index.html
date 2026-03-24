@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conversion Intelligence | Felix Crego</title>
-    <meta name="description" content="Conversion Intelligence by Felix Crego diagnoses why websites leak leads, where pages lose trust, and what to fix first to turn more traffic into revenue.">
+    <meta name="description" content="Conversion Intelligence by Felix Crego scans landing pages and websites for messaging breakdowns, weak CTAs, trust gaps, and conversion friction.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
                 <a href="index.html" class="brand">Conversion Intelligence</a>
                 <nav class="nav-links">
                     <a href="#workspace">Workspace</a>
+                    <a href="#results">Results</a>
                     <a href="#system">System</a>
-                    <a href="#why">Why It Hits</a>
                 </nav>
                 <a href="https://www.felixcrego.com" class="header-link" target="_blank" rel="noreferrer">by Felix Crego</a>
             </div>
@@ -29,28 +29,28 @@
                 <div class="container hero-grid">
                     <div class="hero-copy">
                         <span class="eyebrow">Conversion Product</span>
-                        <h1>Find where the page leaks leads, why trust breaks, and what to fix first.</h1>
-                        <p>Conversion Intelligence is built to inspect landing pages and websites the way an operator does: headline clarity, CTA pressure, proof timing, form friction, trust strength, and the actual moments where intent gets lost before revenue happens.</p>
+                        <h1>See exactly where the page leaks leads, breaks trust, and loses momentum.</h1>
+                        <p>Conversion Intelligence scans the actual page experience: headline clarity, CTA pressure, trust timing, contact visibility, form friction, and the structural gaps that keep traffic from turning into revenue.</p>
                         <div class="hero-actions">
-                            <a href="#workspace" class="btn btn-primary">Start the Engine</a>
-                            <a href="#system" class="btn btn-secondary">See the System</a>
+                            <a href="#workspace" class="btn btn-primary">Run Conversion Scan</a>
+                            <a href="#system" class="btn btn-secondary">See the Model</a>
                         </div>
                         <div class="hero-pill-row">
-                            <span>Headline Analysis</span>
-                            <span>CTA Friction</span>
+                            <span>Headline Read</span>
+                            <span>CTA Inventory</span>
                             <span>Trust Signals</span>
-                            <span>Page Diagnostics</span>
+                            <span>Friction Mapping</span>
                         </div>
                     </div>
                     <div class="hero-panel">
                         <div class="hero-panel-card">
-                            <span class="panel-kicker">Coming Online</span>
-                            <h2>What It Will Diagnose</h2>
+                            <span class="panel-kicker">Live MVP</span>
+                            <h2>What the Engine Surfaces</h2>
                             <ul>
-                                <li>Weak messaging above the fold</li>
-                                <li>Calls to action that arrive too late or too softly</li>
-                                <li>Forms that ask too much too early</li>
-                                <li>Missing proof where visitors need confidence most</li>
+                                <li>Weak positioning above the fold</li>
+                                <li>Calls to action that are too soft or too buried</li>
+                                <li>Missing proof before the ask</li>
+                                <li>Forms that create friction too early</li>
                             </ul>
                         </div>
                     </div>
@@ -60,84 +60,273 @@
             <section id="workspace" class="section">
                 <div class="container section-header">
                     <span class="eyebrow">Workspace</span>
-                    <h2>Conversion Intelligence is being prepared as the next live engine.</h2>
-                    <p>This project is now scaffolded and deployed. The next build phase will turn it into a real conversion diagnostic engine with page-level callouts, visual analysis, and prioritized fixes.</p>
+                    <h2>Point the engine at a page and let it diagnose what is hurting conversion.</h2>
+                    <p>This works best when you give it the core page to inspect, the primary conversion goal, and the real audience you are trying to move to action.</p>
                 </div>
 
-                <div class="container stage-grid">
-                    <article class="stage-card stage-card-primary">
-                        <span class="stage-label">Phase 1</span>
-                        <h3>Launch the diagnostic core</h3>
-                        <p>URL input, page scan, CTA analysis, trust analysis, friction scoring, and a first-pass conversion readout.</p>
-                    </article>
-                    <article class="stage-card">
-                        <span class="stage-label">Phase 2</span>
-                        <h3>Add visual evidence</h3>
-                        <p>Screenshot-driven callouts for the headline, CTA placement, proof timing, and friction hotspots that make the product feel immediately credible.</p>
-                    </article>
-                    <article class="stage-card">
-                        <span class="stage-label">Phase 3</span>
-                        <h3>Turn it into a sales asset</h3>
-                        <p>Lead-gated report exports, competitor landing page comparisons, and a client-ready output Felix can use in real growth conversations.</p>
-                    </article>
+                <div class="container app-grid">
+                    <section class="app-card intake-card">
+                        <div class="intake-header">
+                            <div>
+                                <span class="card-kicker">Inputs</span>
+                                <h3>Conversion Scan</h3>
+                            </div>
+                            <div class="scan-badge ready" id="scanBadge">Ready</div>
+                        </div>
+
+                        <form id="scanForm" class="engine-form" novalidate>
+                            <div class="question-block">
+                                <label for="website">Website or page URL</label>
+                                <input id="website" name="website" type="text" required inputmode="url" placeholder="yourdomain.com or https://yourdomain.com/landing-page">
+                            </div>
+
+                            <div class="two-up">
+                                <div class="question-block">
+                                    <label for="primaryGoal">Primary conversion goal</label>
+                                    <input id="primaryGoal" name="primaryGoal" type="text" required placeholder="Book a call, get an offer, submit a lead">
+                                </div>
+                                <div class="question-block">
+                                    <label for="audience">Audience</label>
+                                    <input id="audience" name="audience" type="text" required placeholder="Homeowners, local service buyers, B2B prospects">
+                                </div>
+                            </div>
+
+                            <div class="two-up">
+                                <div class="question-block">
+                                    <label for="pageType">Page type</label>
+                                    <select id="pageType" name="pageType">
+                                        <option value="">Select one</option>
+                                        <option value="homepage">Homepage</option>
+                                        <option value="landing-page">Landing page</option>
+                                        <option value="service-page">Service page</option>
+                                        <option value="location-page">Location page</option>
+                                        <option value="offer-page">Offer / sales page</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="question-block">
+                                    <label for="trafficSource">Main traffic source</label>
+                                    <select id="trafficSource" name="trafficSource">
+                                        <option value="">Select one</option>
+                                        <option value="organic">Organic search</option>
+                                        <option value="paid">Paid traffic</option>
+                                        <option value="direct">Direct / brand</option>
+                                        <option value="social">Social</option>
+                                        <option value="mixed">Mixed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="question-block">
+                                <label for="competitors">Competitor pages to compare</label>
+                                <textarea id="competitors" name="competitors" rows="3" placeholder="https://competitorone.com&#10;https://competitortwo.com"></textarea>
+                                <small class="field-note">Optional. Add up to two competitor pages or sites for a contrast read.</small>
+                            </div>
+
+                            <div class="question-block">
+                                <label for="notes">Anything the engine should know?</label>
+                                <textarea id="notes" name="notes" rows="4" placeholder="Mention your offer, what happens after the form submits, where you think users drop off, or what this page is supposed to do."></textarea>
+                            </div>
+
+                            <div class="step-actions">
+                                <button id="runScanBtn" type="submit" class="btn btn-primary">Run Conversion Intelligence</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside id="results" class="app-card results-card">
+                        <div class="results-header">
+                            <div>
+                                <span class="card-kicker">Results</span>
+                                <h3>Conversion Readout</h3>
+                            </div>
+                            <div class="results-actions">
+                                <button id="rerunAiBtn" type="button" class="text-button" disabled>Refresh AI Read</button>
+                                <button id="downloadReportBtn" type="button" class="btn btn-secondary btn-small" disabled>Unlock Report</button>
+                            </div>
+                        </div>
+
+                        <div id="emptyState" class="empty-state">
+                            <div class="empty-icon">CI</div>
+                            <p>Run the engine to see where the page loses clarity, trust, CTA strength, and conversion momentum.</p>
+                        </div>
+
+                        <div id="resultsContent" class="results-content hidden">
+                            <div class="score-grid">
+                                <article class="score-card">
+                                    <span>Messaging</span>
+                                    <strong id="messagingScore">0</strong>
+                                    <small id="messagingLabel">Pending</small>
+                                </article>
+                                <article class="score-card">
+                                    <span>CTA Pressure</span>
+                                    <strong id="ctaScore">0</strong>
+                                    <small id="ctaLabel">Pending</small>
+                                </article>
+                                <article class="score-card">
+                                    <span>Trust</span>
+                                    <strong id="trustScore">0</strong>
+                                    <small id="trustLabel">Pending</small>
+                                </article>
+                                <article class="score-card">
+                                    <span>Friction</span>
+                                    <strong id="frictionScore">0</strong>
+                                    <small id="frictionLabel">Pending</small>
+                                </article>
+                            </div>
+
+                            <div class="summary-panel">
+                                <div>
+                                    <span class="mini-label">Current Read</span>
+                                    <h4 id="overallHeadline">Waiting for scan</h4>
+                                </div>
+                                <p id="overallSummary">Run the scan to generate the conversion diagnosis.</p>
+                            </div>
+
+                            <div class="priority-section">
+                                <div class="section-subheader">
+                                    <h4>Page Snapshot</h4>
+                                    <span id="pageStatus" class="ai-status">Awaiting scan</span>
+                                </div>
+                                <div id="pageSnapshot" class="ai-analysis">
+                                    <p>The engine will summarize what it found on the page, including headings, CTAs, forms, proof signals, and contact visibility.</p>
+                                </div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>Biggest Leaks</h4>
+                                <div id="priorityList" class="priority-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>Visual Callouts</h4>
+                                <div id="calloutList" class="callout-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>CTA Inventory</h4>
+                                <div id="ctaInventory" class="inventory-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>Trust Signals</h4>
+                                <div id="trustList" class="inventory-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>Friction Map</h4>
+                                <div id="frictionList" class="gap-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <h4>Priority Fixes</h4>
+                                <div id="actionList" class="action-list"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <div class="section-subheader">
+                                    <h4>Competitor Contrast</h4>
+                                    <span id="competitorStatus" class="ai-status">Not run</span>
+                                </div>
+                                <div id="competitorComparison" class="competitor-grid"></div>
+                            </div>
+
+                            <div class="priority-section">
+                                <div class="section-subheader">
+                                    <h4>AI Conversion Strategy</h4>
+                                    <span id="aiStatus" class="ai-status">Heuristic mode</span>
+                                </div>
+                                <div id="aiAnalysis" class="ai-analysis">
+                                    <p>The engine will generate an AI-assisted conversion read when available.</p>
+                                </div>
+                            </div>
+
+                            <div class="priority-section report-gate">
+                                <div class="section-subheader">
+                                    <h4>Unlock the Downloadable Report</h4>
+                                    <span id="reportStatus" class="ai-status">Locked</span>
+                                </div>
+                                <p class="report-copy">Enter your details to download the full report with the page diagnosis, trust/CTA findings, friction map, and prioritized fixes.</p>
+                                <form id="reportGateForm" class="engine-form report-form" novalidate>
+                                    <div class="two-up">
+                                        <div class="question-block">
+                                            <label for="leadName">Full name</label>
+                                            <input id="leadName" name="leadName" type="text" placeholder="Your name">
+                                        </div>
+                                        <div class="question-block">
+                                            <label for="leadPhone">Phone</label>
+                                            <input id="leadPhone" name="leadPhone" type="tel" placeholder="(555) 555-5555">
+                                        </div>
+                                    </div>
+                                    <div class="question-block">
+                                        <label for="leadEmail">Email</label>
+                                        <input id="leadEmail" name="leadEmail" type="email" placeholder="you@company.com">
+                                    </div>
+                                    <div class="step-actions">
+                                        <button id="unlockReportBtn" type="submit" class="btn btn-primary">Unlock and Download Report</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </aside>
                 </div>
             </section>
 
             <section id="system" class="section section-alt">
                 <div class="container section-header">
                     <span class="eyebrow">System Model</span>
-                    <h2>The core layers behind Conversion Intelligence.</h2>
-                    <p>The engine is designed to diagnose not just whether a page looks good, but whether it moves a user from curiosity to confidence to action.</p>
+                    <h2>The first layers inside Conversion Intelligence.</h2>
+                    <p>The engine is designed to diagnose whether the page moves a user from curiosity to confidence to action without unnecessary friction.</p>
                 </div>
                 <div class="container module-grid">
                     <article class="module-card module-card-primary">
                         <span class="module-label">Layer A</span>
                         <h3>Messaging Clarity</h3>
-                        <p>Does the page communicate the offer fast enough, clearly enough, and with enough specificity to keep qualified users engaged?</p>
+                        <p>Does the page say what it does, who it is for, and why the visitor should care before attention drops?</p>
                     </article>
                     <article class="module-card">
                         <span class="module-label">Layer B</span>
                         <h3>CTA Pressure</h3>
-                        <p>Are calls to action visible, timed correctly, and aligned with the visitor’s readiness to act?</p>
+                        <p>Are the calls to action visible, repeated at the right times, and aligned with the visitor’s stage of intent?</p>
                     </article>
                     <article class="module-card">
                         <span class="module-label">Layer C</span>
                         <h3>Trust Timing</h3>
-                        <p>Does the page introduce enough proof, authority, and reassurance before asking for a commitment?</p>
+                        <p>Does the page show enough proof, authority, contact signals, and reassurance before asking the visitor to commit?</p>
                     </article>
                     <article class="module-card">
                         <span class="module-label">Layer D</span>
                         <h3>Friction Mapping</h3>
-                        <p>Where do forms, navigation, content structure, or weak sequencing create preventable drop-off?</p>
+                        <p>Where do forms, navigation, weak sequencing, or buried contact paths create preventable drop-off?</p>
                     </article>
                 </div>
             </section>
 
-            <section id="why" class="section">
+            <section class="section">
                 <div class="container section-header">
-                    <span class="eyebrow">Why It Matters</span>
-                    <h2>Traffic problems and conversion problems are not the same thing.</h2>
-                    <p>Conversion Intelligence exists because a lot of businesses do not actually need more traffic first. They need to understand why their current pages fail to convert the attention they already earn.</p>
+                    <span class="eyebrow">Why It Hits Harder</span>
+                    <h2>Built to go beyond generic CRO checklists and surface the actual revenue leak.</h2>
+                    <p>Most conversion advice stays generic. This engine is built to inspect the page itself, pull out the real friction points, and tell you what to fix first in operator language.</p>
                 </div>
                 <div class="container comparison-grid">
                     <article class="comparison-card comparison-card-primary">
-                        <span class="module-label">What This Product Will Do</span>
-                        <h3>Diagnose the real conversion bottleneck</h3>
+                        <span class="module-label">This Engine</span>
+                        <h3>Conversion diagnosis grounded in the live page</h3>
                         <ul>
-                            <li>Page-level callouts that show where trust breaks</li>
-                            <li>Friction scoring for forms and CTA flow</li>
-                            <li>Prioritized fixes instead of vague CRO advice</li>
-                            <li>Outputs built for operator action, not passive audits</li>
+                            <li>Scans headlines, CTAs, trust signals, and form pressure</li>
+                            <li>Identifies the likely point where confidence breaks</li>
+                            <li>Ranks fixes by what should move conversion first</li>
+                            <li>Turns findings into a report Felix can use in sales</li>
                         </ul>
                     </article>
                     <article class="comparison-card">
                         <span class="module-label">What Usually Exists</span>
-                        <h3>Generic CRO advice without enough context</h3>
+                        <h3>Checklist advice without enough context</h3>
                         <ul>
-                            <li>Checklist-style UI reviews</li>
-                            <li>Loose opinions on “better design”</li>
-                            <li>No clear ranking of what matters most</li>
-                            <li>Little connection to operator reality or revenue</li>
+                            <li>Opinion-driven UI suggestions</li>
+                            <li>Weak prioritization</li>
+                            <li>Little connection to operator reality</li>
+                            <li>No clear sense of what is actually costing leads</li>
                         </ul>
                     </article>
                 </div>
